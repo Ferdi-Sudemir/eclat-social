@@ -1,10 +1,9 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
-//  Ajouter le token JWT à chaque requête si présent dans le localStorage (JWT token'ını otomatik olarak header'a ekliyor)
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -13,7 +12,7 @@ API.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error),
+  (error) => Promise.reject(error)
 );
 
 export default API;
